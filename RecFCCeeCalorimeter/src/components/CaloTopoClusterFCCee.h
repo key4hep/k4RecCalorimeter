@@ -164,7 +164,6 @@ private:
    *   @param[in] clusterID, the current cluster ID
    *   @param[in] nSigma, the signal/noise ratio to be exceeded by the neighbouring cell to be added to cluster
    *   @param[in] allCells, map of all cells (CellID -> FastCell)
-   *   @param[in] usedCells, map of used cells (CellID -> cluster ID)
    *   @param[in] clusters, map that is filled with clusterID pointing to the associated cells, in a pair of
    *              cluster index and cell collection
    *   @param[in] allowClusterMerge, bool to allow for clusters to be merged
