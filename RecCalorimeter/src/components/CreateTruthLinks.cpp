@@ -102,9 +102,13 @@ StatusCode CreateTruthLinks::execute(const EventContext&) const {
         m_cell_hit_linkCollectionHandles[ih]->get();
     debug() << "Collection size: " << caloHitSimCaloHitLinks->size() << endmsg;
 
-    std::map<edm4hep::CalorimeterHit, double> simEnergyOfCaloHits;
-    for (const auto& assoc : *caloHitSimCaloHitLinks)
-      simEnergyOfCaloHits[assoc.getFrom()] += assoc.getTo().getEnergy();
+    std::vector<double> simEnergyOfCaloHits;
+    for (const auto& assoc : *caloHitSimCaloHitLinks) {
+      const size_t caloHitIndex = assoc.getFrom().id().index;
+      if (simEnergyOfCaloHits.size() <= caloHitIndex)
+        simEnergyOfCaloHits.resize(caloHitIndex + 1);
+      simEnergyOfCaloHits[caloHitIndex] += assoc.getTo().getEnergy();
+    }
 
     // Loop over the G4 hits, find the associated calo hits, then loop over
     // the G4 hit contribution to calculate contribution of each MCParticle to the calo hit
@@ -117,7 +121,7 @@ StatusCode CreateTruthLinks::execute(const EventContext&) const {
       nhits[simHit.id().index + ih * (1 << 24)] = 1;
 
       // extract digitised over deposited energy of all sim hits of this calo hit
-      double calib_factor = caloHit.getEnergy() / simEnergyOfCaloHits[caloHit];
+      double calib_factor = caloHit.getEnergy() / simEnergyOfCaloHits[caloHit.id().index];
       debug() << "Calib factor = " << calib_factor << endmsg;
 
       // now loop over truth contributions
