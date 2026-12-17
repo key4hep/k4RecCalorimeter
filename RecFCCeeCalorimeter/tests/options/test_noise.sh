@@ -20,10 +20,10 @@ if ! test -f ./noise_sim.root; then
 fi
 
 # get the files needed for noise
-if ! test -f ./elecNoise_ecalBarrelFCCee_theta.root; then  # assumes that if the last file exists, all the other as well
+if ! test -f ./elecNoise_ecalbarrel.root; then  # assumes that if the last file exists, all the other as well
   echo "Downloading files needed to add noise"
   download_file "https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03/elecNoise_ecalendcap.root"
-  download_file "https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03/elecNoise_ecalBarrelFCCee_theta.root"
+  download_file "https://fccsw.web.cern.ch/fccsw/filesForSimDigiReco/ALLEGRO/ALLEGRO_o1_v03/elecNoise_ecalbarrel.root"
 fi
 
 # run the DIGI step to add noise

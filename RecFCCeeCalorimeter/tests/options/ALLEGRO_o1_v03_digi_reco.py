@@ -463,7 +463,7 @@ else:
 
 # - noise tool
 if addNoise:
-    ecalBarrelNoisePath = "elecNoise_ecalBarrelFCCee_theta.root"
+    ecalBarrelNoisePath = "elecNoise_ecalbarrel.root"
     ecalBarrelNoiseRMSHistName = "h_elecNoise_fcc_"
     from Configurables import NoiseCaloCellsFromFileBarrelTool
 
@@ -927,7 +927,7 @@ if doTopoClustering:
 
     # Noise levels per cell
     ecalBarrelNoiseMap = (
-        "cellNoise_map_electronicsNoiseLevel_ecalB_thetamodulemerged.root"
+        "cellNoise_map_electronicsNoiseLevel_ecalB_ECalBarrelModuleThetaMerged.root"
     )
     from Configurables import TopoCaloNoisyCells
 

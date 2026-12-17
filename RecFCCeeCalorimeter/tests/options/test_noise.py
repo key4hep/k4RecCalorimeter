@@ -347,7 +347,7 @@ if runHCal:
 
 # - noise tool
 if addNoise:
-    ecalBarrelNoisePath = "elecNoise_ecalBarrelFCCee_theta.root"
+    ecalBarrelNoisePath = "elecNoise_ecalbarrel.root"
     ecalBarrelNoiseRMSHistName = "h_elecNoise_fcc_"
     from Configurables import NoiseCaloCellsFromFileBarrelTool
 
