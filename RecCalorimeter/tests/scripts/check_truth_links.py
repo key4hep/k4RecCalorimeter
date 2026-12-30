@@ -34,7 +34,7 @@ EXPECTED_HIT_AND_CLUSTER_WEIGHTS = {
     27: ([{"pi+": 1.0}], [{"pi+": 1.0}]),
 }
 
-KNOWN_FAILING_CASES = [24]
+KNOWN_FAILING_CASES = []
 
 
 def get_object_key(podio_object):
