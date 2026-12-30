@@ -131,7 +131,7 @@ struct CaloFilterFunc final
       // We will create a Gaussian shape w/ mean = m_mu and sigma = m_sigma. The filter will be defined as e^(-0.5 * ((x
       // - m_mu)/m_sigma)^2) for x in [maximum - DownCnt, maximum + UpCnt].
 
-      int samplingInterval = (m_pulseEndTime.value() - m_pulseInitTime.value()) / m_lenSample.value();
+      float samplingInterval = (m_pulseEndTime.value() - m_pulseInitTime.value()) / m_lenSample.value();
       std::vector<float> PulseShape(m_lenSample.value(), 0.0);
       for (int i = 0; i < m_lenSample.value(); ++i) {
         PulseShape[i] = Gaussian(i * samplingInterval, m_mu.value(), m_sigma.value());
