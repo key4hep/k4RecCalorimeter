@@ -50,9 +50,9 @@ void CaloTowerToolFCCee::towersNumber(int& nTheta, int& nPhi) {
 uint CaloTowerToolFCCee::buildTowers(std::vector<std::vector<float>>& aTowers, bool fillTowersCells) {
   uint totalNumberOfCells = 0;
   uint totalNumberOfClusteredCells = 0;
-  for (auto& towerInMap : m_cellsInTowers) {
-    towerInMap.second.clear();
-  }
+  // remove the towers of the previous event, not only their cells: keeping the empty towers made the map grow during
+  // the job, and with it the time to clear it here and to copy it in cellsInTowers()
+  m_cellsInTowers.clear();
 
   // Loop over input cell collections to build towers
   for (size_t ih = 0; ih < m_cellCollectionHandles.size(); ih++) {

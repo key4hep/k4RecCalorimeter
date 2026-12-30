@@ -197,9 +197,9 @@ void CaloTowerTool::towersNumber(int& nEta, int& nPhi) {
 
 uint CaloTowerTool::buildTowers(std::vector<std::vector<float>>& aTowers, bool fillTowersCells) {
   uint totalNumberOfCells = 0;
-  for (auto& towerInMap : m_cellsInTowers) {
-    towerInMap.second.clear();
-  }
+  // remove the towers of the previous event, not only their cells: keeping the empty towers made the map grow during
+  // the job, and with it the time to clear it here and to copy it in cellsInTowers()
+  m_cellsInTowers.clear();
   // 1. ECAL barrel
   // Get the input collection with calorimeter cells
   const edm4hep::CalorimeterHitCollection* ecalBarrelCells = m_ecalBarrelCells.get();
